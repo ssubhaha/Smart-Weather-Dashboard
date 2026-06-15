@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherScope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <i class="fa-solid fa-moon"></i>
+  </button>
+
+  <div class="container">
+    <div class="glass-card">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="brand">
+          <i class="fa-solid fa-wind brand-icon"></i>
+          <span class="brand-name">WeatherScope</span>
+        </div>
+        <div id="dateTime" class="datetime"></div>
+      </header>
+
+      <!-- Search -->
+      <div class="search-section">
+        <div class="search-box">
+          <i class="fa-solid fa-location-dot search-icon"></i>
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Search city…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="searchBtn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Spinner -->
+      <div id="spinner" class="hidden">
+        <div class="loader"></div>
+      </div>
+
+      <!-- Weather Result -->
+      <section id="weatherResult" class="hidden">
+
+        <!-- Hero -->
+        <div class="weather-hero">
+          <i id="weatherIcon" class="fa-solid fa-cloud hero-icon"></i>
+          <h2 id="cityName">—</h2>
+          <p id="condition" class="condition-label">—</p>
+
+          <!-- Temp + Unit Toggle -->
+          <div class="temp-display">
+            <span id="temp" class="temp-value">—</span>
+            <div class="unit-toggle-group">
+              <button class="unit-btn active" id="btnC">°C</button>
+              <button class="unit-btn" id="btnF">°F</button>
+            </div>
+            <span class="feels-row">Feels like <span id="feelsLike">—</span></span>
+          </div>
+        </div>
+
+        <!-- Tip Banner -->
+        <div class="tip-banner" id="tipBanner">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span id="weatherTip">—</span>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="weather-grid">
+          <div class="card">
+            <i class="fa-solid fa-droplet card-icon"></i>
+            <p class="card-label">Humidity</p>
+            <p class="card-value" id="humidity">—</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-wind card-icon"></i>
+            <p class="card-label">Wind Speed</p>
+            <p class="card-value" id="wind">—</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-gauge card-icon"></i>
+            <p class="card-label">Pressure</p>
+            <p class="card-value" id="pressure">—</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-eye card-icon"></i>
+            <p class="card-label">Visibility</p>
+            <p class="card-value" id="visibility">—</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-sun card-icon"></i>
+            <p class="card-label">UV Index</p>
+            <p class="card-value" id="uvIndex">—</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-sunrise card-icon"></i>
+            <p class="card-label">Sunrise</p>
+            <p class="card-value" id="sunrise">—</p>
+          </div>
+          <div class="card">
+            <i class="fa-solid fa-sunset card-icon"></i>
+            <p class="card-label">Sunset</p>
+            <p class="card-value" id="sunset">—</p>
+          </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="forecast-section">
+          <p class="section-label"><i class="fa-solid fa-calendar-days"></i> 3-Day Forecast</p>
+          <div class="forecast-grid" id="forecastGrid"></div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container">
+          <p class="section-label"><i class="fa-solid fa-map-location-dot"></i> Location</p>
+          <iframe id="weatherMap" width="100%" height="220" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+      </section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state">
+        <i class="fa-solid fa-cloud-sun empty-icon"></i>
+        <p>Enter a city name to get started</p>
+      </div>
+
+      <!-- History -->
+      <div class="history" id="historySection">
+        <div class="history-header">
+          <p class="section-label"><i class="fa-solid fa-clock-rotate-left"></i> Recent Searches</p>
+          <button id="clearHistory">Clear all</button>
+        </div>
+        <ul id="historyList"></ul>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
